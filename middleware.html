@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Audio Middleware - Melowrite</title>
+  <meta name="description" content="Download the Melowrite audio engine for Unity, Godot, C#/.NET and C/C++ games. Use it commercially with no royalties or app purchase required.">
+  <link rel="canonical" href="https://www.melowrite.org/middleware">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Melowrite">
+  <meta property="og:title" content="Audio Middleware - Melowrite">
+  <meta property="og:description" content="Audio middleware for Unity, Godot, C#/.NET and C/C++ games. No royalties or app purchase required.">
+  <meta property="og:url" content="https://www.melowrite.org/middleware">
+  <meta property="og:image" content="https://www.melowrite.org/images/social.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Audio Middleware - Melowrite">
+  <meta name="twitter:description" content="Audio middleware for Unity, Godot, C#/.NET and C/C++ games. No royalties or app purchase required.">
+  <meta name="twitter:image" content="https://www.melowrite.org/images/social.png">
+  <link rel="icon" href="images/icon.ico" type="image/x-icon">
+  <link rel="preload" as="image" href="images/logohover.png">
+  <link rel="preload" as="image" href="images/logoclick.png">
+  <link href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&family=IBM+Plex+Sans:wght@400;500;600&family=DM+Serif+Display&display=swap" rel="stylesheet">
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-LC7XG6517F"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-LC7XG6517F');
+  </script>
+  <style>
+    .trial {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 8rem 2rem 4rem;
+    }
+
+    .trial h1 {
+      font-family: 'Google Sans', sans-serif;
+      font-size: clamp(1.8rem, 4vw, 2.8rem);
+      color: var(--line-color);
+      margin-bottom: 0.8rem;
+    }
+
+    .trial p {
+      color: var(--subtext);
+      font-size: 1rem;
+      max-width: 30rem;
+      margin: 0 auto 0.8rem;
+      line-height: 1.6;
+    }
+
+    .trial .trial-warning {
+      color: #c43b42;
+      font-weight: 500;
+      letter-spacing: 1px;
+      max-width: none;
+      margin-bottom: 2.5rem;
+    }
+
+    .download-btn {
+      display: inline-block;
+      padding: 1rem 3rem;
+      font-family: 'Google Sans', sans-serif;
+      font-size: 0.95rem;
+      font-weight: 500;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      text-decoration: none;
+      color: #ffffff;
+      background: var(--complement);
+      border: none;
+      border-radius: var(--radius);
+      cursor: pointer;
+      transition: transform 0.2s;
+    }
+
+    .download-btn:hover {
+      transform: translateY(-2px);
+    }
+
+    .download-btn:active {
+      transform: translateY(0);
+    }
+
+    .runtime { justify-content: flex-start; align-items: flex-start; text-align: left; padding-top: 6.5rem; padding-inline: max(2rem, calc((100% - 67.5rem) / 2)); }
+    .runtime p { margin-inline: 0; }
+    .runtime h1, .runtime h2 { font-family: 'DM Serif Display', serif; font-weight: 400; letter-spacing: 0; }
+    .runtime h1 { font-size: clamp(2.4rem, 5.5vw, 3.8rem); line-height: 1; margin-bottom: 1.2rem; }
+    .runtime .runtime-terms { max-width: 46.25rem; font-weight: 500; margin-bottom: 1.5rem; }
+    .runtime-picks { display: flex; flex-wrap: wrap; gap: 0.25rem clamp(1.1rem, 2.4vw, 2rem); margin: 0 0 0.75rem; }
+    .runtime-picks button { font: 400 clamp(1.6rem, 3.6vw, 2.4rem)/1 'DM Serif Display', serif; color: var(--ink); background: none; border: 0; padding: 0; cursor: pointer; transition: color 0.3s; }
+    .runtime-picks button[aria-expanded="true"] { text-decoration: underline 2px; text-underline-offset: 0.12em; }
+    .runtime-picks button:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+    .runtime-top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: 2rem; width: 100%; margin-bottom: 2.5rem; }
+    .runtime-top > div { flex: 1 1 20rem; }
+    .runtime-box { width: 18.75rem; max-width: 100%; border-radius: var(--radius); overflow: hidden; background: var(--ink); color: var(--background); }
+    @media (prefers-reduced-motion: no-preference) { .runtime-box { animation: runtime-rise 0.3s ease-out; } }
+    @keyframes runtime-rise { from { opacity: 0; transform: translateY(1.5rem); } }
+    .runtime .runtime-box > * { display: block; max-width: none; margin: 0; padding: 0.9rem 1rem; border-top: 1px solid var(--background); color: var(--background); }
+    .runtime .runtime-box > h2 { border-top: 0; padding-bottom: 2.4rem; font: 400 1.1rem/1.2 'IBM Plex Sans', sans-serif; text-transform: uppercase; letter-spacing: 0.5px; }
+    .runtime .runtime-box > p { font-size: 1rem; line-height: 1.4; }
+    .runtime .runtime-box > .runtime-platform { font-size: 0.8rem; }
+    .runtime .runtime-box > .download-btn { background: none; border-radius: 0; font-size: 0.8rem; letter-spacing: 1px; }
+    .runtime .runtime-box > .download-btn:hover { transform: none; }
+    .runtime a:not(.download-btn) { color: var(--text); text-underline-offset: 3px; }
+    .runtime a:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+    .runtime-features { width: 100%; max-width: 67.5rem; margin: 1rem 0 2.5rem; text-align: left; }
+    .runtime-features h2 { font-size: clamp(2.2rem, 4.5vw, 3rem); line-height: 1; color: var(--line-color); margin-bottom: 1.5rem; }
+    .runtime-features-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.5rem; }
+    .runtime-feature h3 { font-family: 'Google Sans', sans-serif; font-size: 1.05rem; margin-bottom: 0.4rem; }
+    .runtime .runtime-feature p { max-width: none; margin: 0 0 0.6rem; font-size: 0.9rem; line-height: 1.5; }
+    .runtime-feature code { display: inline-block; max-width: 100%; overflow-wrap: anywhere; font-size: 0.75rem; color: var(--text); background: var(--complement); border-radius: var(--radius); padding: 0.15rem 0.4rem; }
+    @media (max-width: 1024px) { .runtime-features-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    @media (max-width: 600px) { .runtime-features-grid { grid-template-columns: 1fr; } }
+  </style>
+  <link rel="stylesheet" href="theme.css">
+</head>
+<body>
+
+  <nav>
+    <a href="/" class="nav-logo">Melowrite</a>
+    <ul class="nav-links">
+      <li><a href="/#features">Features</a></li>
+      <li><a href="docs" class="nav-trial">Docs</a></li>
+      <li><a href="middleware">Middleware</a></li>
+      <li><a href="buy" class="nav-buy">Buy</a></li>
+    </ul>
+  </nav>
+
+  <main class="trial runtime">
+    <div class="runtime-top">
+      <div>
+        <h1>Middleware</h1>
+        <p class="runtime-terms">Use it in personal and commercial projects. No royalties, fees, subscription or app purchase required.</p>
+        <div class="runtime-picks">
+          <button type="button" class="runtime-unity" aria-expanded="true" aria-controls="get-unity">Unity</button>
+          <button type="button" class="runtime-godot" aria-expanded="false" aria-controls="get-godot">Godot</button>
+          <button type="button" class="runtime-csharp" aria-expanded="false" aria-controls="get-csharp">C#</button>
+          <button type="button" class="runtime-cpp" aria-expanded="false" aria-controls="get-cpp">C++</button>
+        </div>
+      </div>
+      <section class="runtime-get runtime-unity" id="get-unity">
+        <div class="runtime-box">
+          <h2>Unity</h2>
+          <p>Play Melowrite projects in Unity. Includes a platformer demo with music and sound effects.</p>
+          <p class="runtime-platform">Unity 2021.3+ &middot; Windows x64</p>
+          <a href="https://github.com/joeqnicholson/melosite/releases/download/middleware/Melowrite-Unity.zip" class="download-btn" download onclick="if(typeof gtag==='function')gtag('event','middleware_download',{event_label:'unity-win64'});">Download for Unity</a>
+        </div>
+      </section>
+      <section class="runtime-get runtime-godot" id="get-godot" hidden>
+        <div class="runtime-box">
+          <h2>Godot</h2>
+          <p>Play Melowrite projects in Godot. Includes a platformer demo with music and sound effects.</p>
+          <p class="runtime-platform">Godot 4.3+ &middot; Windows x64</p>
+          <a href="https://github.com/joeqnicholson/melosite/releases/download/middleware/Melowrite-Godot.zip" class="download-btn" download onclick="if(typeof gtag==='function')gtag('event','middleware_download',{event_label:'godot-win64'});">Download for Godot</a>
+        </div>
+      </section>
+      <section class="runtime-get runtime-csharp" id="get-csharp" hidden>
+        <div class="runtime-box">
+          <h2>C#</h2>
+          <p>For MonoGame, FNA, SDL and other .NET games.</p>
+          <p class="runtime-platform">.NET Standard 2.1 &middot; Windows x64</p>
+          <a href="https://github.com/joeqnicholson/melosite/releases/download/middleware/Melowrite-CSharp-win64.zip" class="download-btn" download onclick="if(typeof gtag==='function')gtag('event','middleware_download',{event_label:'dotnet-win64'});">Download for C#</a>
+        </div>
+      </section>
+      <section class="runtime-get runtime-cpp" id="get-cpp" hidden>
+        <div class="runtime-box">
+          <h2>C++</h2>
+          <p>For C and C++ games. Includes a working example.</p>
+          <p class="runtime-platform">Native library &middot; Windows x64</p>
+          <a href="https://github.com/joeqnicholson/melosite/releases/download/middleware/Melowrite-Cpp-win64.zip" class="download-btn" download onclick="if(typeof gtag==='function')gtag('event','middleware_download',{event_label:'native-win64'});">Download for C++</a>
+        </div>
+      </section>
+    </div>
+    <section class="runtime-features">
+      <h2>Features</h2>
+      <div class="runtime-features-grid">
+        <div class="runtime-feature">
+          <h3>Chunks and songs</h3>
+          <p>Switch sections or whole songs now, on the next beat, on the next bar or when the loop ends. Play a chunk once on top for stingers.</p>
+          <code>music.SwitchChunk("Boss", MeloSwitch.Bar)</code>
+        </div>
+        <div class="runtime-feature">
+          <h3>Game parameters</h3>
+          <p>Hook any knob or slider to a parameter in the app and shape it with a curve. Set it from code and it moves there at the speed you pick.</p>
+          <code>music.SetGameParam("danger", 0.8f)</code>
+        </div>
+        <div class="runtime-feature">
+          <h3>Beat sync</h3>
+          <p>Get a callback on every beat, bar or note. Queue game code to run on the next beat or bar.</p>
+          <code>music.RunAt(MeloSwitch.Bar, SpawnBoss)</code>
+        </div>
+        <div class="runtime-feature">
+          <h3>Live mixing</h3>
+          <p>Music plays live from the project. Mute parts, change the tempo or swap the whole instrument palette mid-song.</p>
+          <code>music.SetTrackMuted("Drums", true)</code>
+        </div>
+        <div class="runtime-feature">
+          <h3>Sound banks</h3>
+          <p>Keep every sound effect in one project and trigger pads by name. Random pads pick a new variation each hit.</p>
+          <code>sfx.TriggerPad("Footsteps", "grass")</code>
+        </div>
+        <div class="runtime-feature">
+          <h3>Spatial audio</h3>
+          <p>3D or 2D panning with distance falloff, for sound effects or the music itself.</p>
+          <code>sfx.TriggerSpatialPad("Footsteps", "grass", x, y, z)</code>
+        </div>
+        <div class="runtime-feature">
+          <h3>Mixes</h3>
+          <p>Load a mix over everything, like an underwater filter, and fade it in with a parameter.</p>
+          <code>mix.SetGameParam("underwater", 1f)</code>
+        </div>
+        <div class="runtime-feature">
+          <h3>Effects</h3>
+          <p>Reverb, delay, chorus, filter, EQ, echo and convolution reverb. Add them or change any setting from code.</p>
+          <code>lead.AddEffect&lt;MeloDelay&gt;()</code>
+        </div>
+      </div>
+    </section>
+    <p><a href="docs#unity">Unity setup guide</a> &middot; <a href="docs#godot">Godot setup guide</a> &middot; <a href="runtime-license.txt">Runtime license</a></p>
+    <p>Want to create and edit .melo music projects?<br><a href="buy">Get the Melowrite app</a> or <a href="trial">try it free</a>.</p>
+  </main>
+
+  <footer>
+    <span>&copy; 2026 Melowrite</span>
+    <div class="footer-contact">
+      <span>Contact:</span>
+      <a href="https://x.com/technobauldy">Twitter</a>
+      <a href="mailto:joenicholson@bauldy.com">Email</a>
+    </div>
+  </footer>
+
+  <script>
+    const picks = document.querySelectorAll('.runtime-picks button');
+    for (const pick of picks) pick.addEventListener('click', () => {
+      for (const p of picks) {
+        p.setAttribute('aria-expanded', p === pick);
+        document.getElementById(p.getAttribute('aria-controls')).hidden = p !== pick;
+      }
+    });
+  </script>
+
+</body>
+</html>
