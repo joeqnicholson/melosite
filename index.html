@@ -1,0 +1,828 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Melowrite - DAW for videogame music and fx</title>
+  <meta name="description" content="Melowrite is a DAW for video game music and sound effects, with audio middleware for Unity, Godot, C# and C++. Write adaptive music and play it live in your game.">
+  <link rel="canonical" href="https://www.melowrite.org/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Melowrite">
+  <meta property="og:title" content="Melowrite - DAW for videogame music and fx">
+  <meta property="og:description" content="A DAW for video game music and sound effects, with audio middleware for Unity, Godot, C# and C++.">
+  <meta property="og:url" content="https://www.melowrite.org/">
+  <meta property="og:image" content="https://www.melowrite.org/images/social.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Melowrite - DAW for videogame music and fx">
+  <meta name="twitter:description" content="A DAW for video game music and sound effects, with audio middleware for Unity, Godot, C# and C++.">
+  <meta name="twitter:image" content="https://www.melowrite.org/images/social.png">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "Melowrite",
+    "applicationCategory": "MultimediaApplication",
+    "operatingSystem": "Windows",
+    "url": "https://www.melowrite.org/",
+    "description": "A DAW for video game music and sound effects, with audio middleware."
+  }
+  </script>
+  <link rel="icon" href="images/icon.ico" type="image/x-icon">
+  <link rel="preload" as="image" href="images/logohover.png">
+  <link rel="preload" as="image" href="images/logoclick.png">
+  <link href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-LC7XG6517F"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-LC7XG6517F');
+  </script>
+  <style>
+    html {
+      overflow-y: scroll;
+    }
+
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 6rem 2rem 4rem;
+      position: relative;
+      overflow: hidden;
+      isolation: isolate;
+    }
+
+    .hero-backdrop {
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      background: url(images/backdrop.png) center top / cover no-repeat;
+      will-change: transform;
+    }
+
+    .logo-mark {
+      margin-bottom: 2rem;
+      display: block;
+      width: min(50.625rem, calc(75vw - 3rem));
+      height: auto;
+      image-rendering: auto;
+    }
+
+    .tagline {
+      font-size: clamp(1rem, 2vw, 1.3rem);
+      color: var(--subtext);
+      max-width: 31.25rem;
+      margin: 0 auto 2.5rem;
+      line-height: 1.6;
+    }
+
+    .tagline span {
+      color: var(--accent);
+    }
+
+    .btn-buy {
+      display: inline-block;
+      padding: 1rem 3rem;
+      font-family: 'Google Sans', sans-serif;
+      font-size: 0.95rem;
+      font-weight: 500;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      text-decoration: none;
+      color: #ffffff;
+      background: var(--accent);
+      border: none;
+      border-radius: var(--radius);
+      cursor: pointer;
+      transition: transform 0.2s;
+    }
+
+    .btn-buy:hover {
+      transform: translateY(-2px);
+    }
+
+    .btn-buy:active {
+      transform: translateY(0);
+    }
+
+    .btn-trial {
+      display: inline-block;
+      padding: 1rem 3rem;
+      font-family: 'Google Sans', sans-serif;
+      font-size: 0.95rem;
+      font-weight: 500;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      text-decoration: none;
+      color: var(--complement);
+      background: transparent;
+      border: var(--line) solid var(--complement);
+      border-radius: var(--radius);
+      cursor: pointer;
+      transition: transform 0.2s;
+    }
+
+    .btn-trial:hover {
+      transform: translateY(-2px);
+    }
+
+    .btn-trial:active {
+      transform: translateY(0);
+    }
+
+    .cta-buttons {
+      display: flex;
+      gap: 1rem;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .video-section {
+      padding: 4rem 2rem 4rem;
+      display: flex;
+      justify-content: center;
+    }
+
+    .icon-strips {
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+      overflow: hidden;
+      opacity: 0.6;
+    }
+
+    .icon-strip {
+      height: 64px;
+      background: url("images/strip-1.png") repeat-x;
+    }
+
+    .icon-strip:nth-child(2) {
+      background-image: url("images/strip-2.png");
+    }
+
+    .icon-strip:nth-child(3) {
+      background-image: url("images/strip-3.png");
+    }
+
+    .video-wrapper {
+      width: 100%;
+      max-width: 56.25rem;
+      aspect-ratio: 2300 / 1294;
+      border-radius: var(--radius-lg);
+      background: var(--background) center / cover no-repeat;
+      border: var(--line) solid var(--line-color);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+      cursor: pointer;
+    }
+
+    .play-btn {
+      width: 5.25rem;
+      height: 5.25rem;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.06);
+      -webkit-backdrop-filter: blur(2px) saturate(180%) brightness(1.1);
+      backdrop-filter: blur(2px) saturate(180%) brightness(1.1);
+      box-shadow:
+        inset 1px 1px 1px rgba(255, 255, 255, 0.7),
+        inset -1px -1px 1px rgba(255, 255, 255, 0.25),
+        inset 0 0 12px rgba(255, 255, 255, 0.15),
+        0 8px 24px rgba(0, 0, 0, 0.25);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: transform 0.3s;
+      z-index: 1;
+    }
+
+    .play-btn:hover {
+      transform: scale(1.08);
+    }
+
+    .play-btn svg {
+      width: 1.875rem;
+      height: 1.875rem;
+      margin-left: 5px;
+      transition: fill 0.3s;
+    }
+
+    .features-section {
+      position: relative;
+      padding: 4rem 2rem 0;
+      max-width: 68.75rem;
+      margin: 0 auto;
+      scroll-margin-top: 20px;
+    }
+
+    .features-heading {
+      text-align: center;
+      margin-bottom: 4rem;
+    }
+
+    .features-heading h2 {
+      font-family: 'Google Sans', sans-serif;
+      font-size: clamp(1.6rem, 3vw, 2.2rem);
+      margin-bottom: 0.8rem;
+      color: var(--line-color);
+    }
+
+    .features-heading p {
+      color: var(--subtext);
+      font-size: 1rem;
+    }
+
+    .features-row {
+      margin-bottom: 0;
+    }
+
+    .features-row:last-child {
+      margin-bottom: 0;
+    }
+
+    .features-heading {
+      margin-bottom: 0;
+    }
+
+    .heading-line {
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      margin-bottom: 0;
+    }
+
+    .feature-line {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      overflow: visible;
+      pointer-events: none;
+      fill: none;
+      stroke: var(--line-color);
+      stroke-width: var(--rule);
+    }
+
+    .feature-line .feature-comet {
+      stroke: url(#comet-fade);
+      opacity: 0.8;
+    }
+
+    .feature-line stop {
+      stop-color: var(--comet);
+    }
+
+    .feature-line stop:first-child,
+    .feature-line stop:last-child {
+      stop-opacity: 0;
+    }
+
+    .features-heading h2,
+    .bottom-cta h2 {
+      display: inline-block;
+      padding-bottom: 0.8rem;
+      margin-bottom: 0;
+    }
+
+    .features-row {
+      position: relative;
+      padding: 2rem 2.2rem;
+    }
+
+    .cta-heading-wrap {
+      position: relative;
+      margin-bottom: 1rem;
+      padding: 6rem 0 0;
+    }
+
+    .features-row-header {
+      font-family: 'Google Sans', sans-serif;
+      font-size: 0.75rem;
+      font-weight: 500;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--complement);
+      margin-bottom: 1.2rem;
+      padding-left: 0.2rem;
+    }
+
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+    }
+
+    .feature-card {
+      background: var(--background);
+      border: none;
+      border-radius: 0;
+      overflow: hidden;
+    }
+
+    .feature-gif {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      background: var(--background);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: var(--radius-lg);
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.12);
+    }
+
+    .feature-gif img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .feature-gif-placeholder {
+      color: var(--subtext);
+      font-family: 'Google Sans', sans-serif;
+      font-size: 0.75rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      z-index: 1;
+    }
+
+    .feature-info {
+      padding: 1.2rem 1.4rem 1.4rem;
+    }
+
+    .feature-title {
+      font-size: 1.05rem;
+      font-weight: 500;
+      margin-bottom: 0.4rem;
+      color: var(--text);
+    }
+
+    .feature-desc {
+      font-size: 0.85rem;
+      color: var(--subtext);
+      line-height: 1.5;
+    }
+
+    .bottom-cta {
+      max-width: 68.75rem;
+      margin: 0 auto;
+      padding: 0 2rem 8rem;
+      text-align: center;
+      position: relative;
+    }
+
+    .bottom-cta h2 {
+      font-family: 'Google Sans', sans-serif;
+      font-size: clamp(1.8rem, 4vw, 2.8rem);
+      margin-bottom: 0;
+      color: var(--line-color);
+    }
+
+    .bottom-cta p {
+      color: var(--subtext);
+      margin-bottom: 2.5rem;
+      font-size: 1rem;
+    }
+
+    @media (max-width: 1024px) {
+      .feature-line { display: none; }
+
+      .features-heading h2,
+      .bottom-cta h2 {
+        border-bottom: var(--rule) solid var(--line-color);
+      }
+
+      .features-row {
+        padding: 2rem 0;
+      }
+
+      .cta-heading-wrap {
+        padding-top: 3rem;
+      }
+    }
+
+    @media (min-width: 769px) and (max-width: 1024px) {
+      .features-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (orientation: portrait), (max-width: 768px) {
+      .hero {
+        min-height: auto;
+        padding: 8rem 1.2rem 3rem;
+      }
+
+      .logo-mark {
+        width: min(50.625rem, 100%);
+        margin-bottom: 1rem;
+      }
+
+      .tagline {
+        margin-bottom: 1.5rem;
+      }
+
+      .btn-buy,
+      .btn-trial {
+        padding: 0.8rem 1.6rem;
+      }
+
+      .video-section {
+        padding-top: 1rem;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .features-grid {
+        grid-template-columns: 1fr;
+        gap: 1.2rem;
+      }
+
+      .features-section {
+        padding: 3rem 1.2rem 0;
+      }
+
+      .bottom-cta {
+        padding: 0 1.2rem 5rem;
+      }
+
+      .video-section {
+        padding: 3rem 1.2rem;
+      }
+
+    }
+  </style>
+  <link rel="stylesheet" href="theme.css">
+</head>
+<body class="home">
+
+  <nav>
+    <a href="/" class="nav-logo">Melowrite</a>
+    <ul class="nav-links">
+      <li><a href="#features">Features</a></li>
+      <li><a href="docs" class="nav-trial">Docs</a></li>
+      <li><a href="middleware">Middleware</a></li>
+      <li><a href="buy" class="nav-buy">Buy</a></li>
+    </ul>
+  </nav>
+
+  <section class="hero">
+    <div class="hero-backdrop" aria-hidden="true"></div>
+    <img class="logo-mark" src="images/textlogo.png" alt="Melowrite" width="1728" height="480">
+    <p class="tagline">Game music DAW and audio middleware.</p>
+    <div class="cta-buttons">
+      <a href="buy" class="btn-buy">Buy Now</a>
+      <a href="trial" class="btn-trial">Trial</a>
+    </div>
+  </section>
+
+  <section class="video-section">
+    <div class="video-wrapper" id="trailer" data-yt="R11RCB4P0Qk"
+         role="button" tabindex="0" aria-label="Play the Melowrite trailer">
+      <div class="play-btn">
+        <svg viewBox="0 0 24 24" fill="#ffffff" xmlns="http://www.w3.org/2000/svg">
+          <polygon points="6,3 20,12 6,21"/>
+        </svg>
+      </div>
+    </div>
+  </section>
+
+  <div class="icon-strips" aria-hidden="true">
+    <div class="icon-strip"></div>
+    <div class="icon-strip"></div>
+    <div class="icon-strip"></div>
+  </div>
+
+  <section class="features-section" id="features">
+    <svg class="feature-line" aria-hidden="true"><path /><path class="feature-comet" /><linearGradient id="comet-fade" gradientUnits="userSpaceOnUse"><stop offset="0" /><stop offset="0.5" /><stop offset="1" /></linearGradient></svg>
+    <div class="features-heading">
+      <div class="heading-line">
+        <h2>Features.</h2>
+      </div>
+    </div>
+
+    <div class="features-row features-row--right">
+      <div class="features-row-header">Adaptive Music</div>
+      <div class="features-grid">
+        <div class="feature-card">
+          <div class="feature-gif"><img src="gifs/dark/middleware.gif" alt="Audio Middleware"></div>
+          <div class="feature-info">
+            <div class="feature-title">Audio Middleware</div>
+            <p class="feature-desc">Melowrite acts as audio middleware. Export the .melo file and decide what plays and when, through code.</p>
+          </div>
+        </div>
+        <div class="feature-card">
+          <div class="feature-gif"><img src="gifs/dark/gameparams.gif" alt="Game Parameters"></div>
+          <div class="feature-info">
+            <div class="feature-title">Game Parameters</div>
+            <p class="feature-desc">One value controls many.</p>
+          </div>
+        </div>
+        <div class="feature-card">
+          <div class="feature-gif"><img src="gifs/dark/realtime.gif" alt="Real Time Playback"></div>
+          <div class="feature-info">
+            <div class="feature-title">Real Time Playback</div>
+            <p class="feature-desc">Melo files play back in real time, no bounced audio files. Change tempo, swap instruments or modify synths in real time.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="features-row features-row--left">
+      <div class="features-row-header">Workflow</div>
+      <div class="features-grid">
+        <div class="feature-card">
+          <div class="feature-gif"><img src="gifs/dark/chunks.gif" alt="Chunks &amp; Arrangement"></div>
+          <div class="feature-info">
+            <div class="feature-title">Chunks &amp; Arrangement</div>
+            <p class="feature-desc">Build reusable chunks, and arrange full songs.</p>
+          </div>
+        </div>
+        <div class="feature-card">
+          <div class="feature-gif"><img src="gifs/dark/import drop.gif" alt="Drag &amp; Drop Everything"></div>
+          <div class="feature-info">
+            <div class="feature-title">Drag &amp; Drop Everything</div>
+            <p class="feature-desc">It just works: drop in soundfonts, MIDI files, samples or folders. Zero setup.</p>
+          </div>
+        </div>
+        <div class="feature-card">
+          <div class="feature-gif"><img src="gifs/dark/palettes.gif" alt="Instrument Palettes"></div>
+          <div class="feature-info">
+            <div class="feature-title">Instrument Palettes</div>
+            <p class="feature-desc">Prebuilt swappable instrument palettes. Switch your entire sound in one click.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="features-row features-row--right">
+      <div class="features-row-header">Game Audio</div>
+      <div class="features-grid">
+        <div class="feature-card">
+          <div class="feature-gif"><img src="gifs/dark/soundbanks.gif" alt="Sound Banks"></div>
+          <div class="feature-info">
+            <div class="feature-title">Sound Banks</div>
+            <p class="feature-desc">Manage and play sound effects in one place.</p>
+          </div>
+        </div>
+        <div class="feature-card">
+          <div class="feature-gif"><img src="gifs/dark/spatial.gif" alt="Spatial Audio"></div>
+          <div class="feature-info">
+            <div class="feature-title">Spatial Audio</div>
+            <p class="feature-desc">Sound in space. Just add a listener.</p>
+          </div>
+        </div>
+        <div class="feature-card">
+          <div class="feature-gif"><img src="gifs/dark/enginesupport.gif" alt="Engine Support"></div>
+          <div class="feature-info">
+            <div class="feature-title">Engine Support</div>
+            <p class="feature-desc">Comes with plugins for Unity and Godot.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="features-row features-row--left">
+      <div class="features-row-header">Sound</div>
+      <div class="features-grid">
+        <div class="feature-card">
+          <div class="feature-gif"><img src="gifs/dark/instruments.gif" alt="Built-in Instruments"></div>
+          <div class="feature-info">
+            <div class="feature-title">Instruments</div>
+            <p class="feature-desc">A full synthesizer, a dedicated NES synth, and 500 beautiful built-in samples and drum kits. All free to use in your projects, right out of the box.</p>
+          </div>
+        </div>
+        <div class="feature-card">
+          <div class="feature-gif"><img src="gifs/dark/samplers.gif" alt="Samplers"></div>
+          <div class="feature-info">
+            <div class="feature-title">Samplers</div>
+            <p class="feature-desc">Built-in sampler and multi drum sampler with random multi-hit for sound effects and per-velocity sample triggering for expressive playback.</p>
+          </div>
+        </div>
+        <div class="feature-card">
+          <div class="feature-gif"><img src="gifs/dark/effects.gif" alt="Built-in Effects"></div>
+          <div class="feature-info">
+            <div class="feature-title">Effects</div>
+            <p class="feature-desc">Delay, reverb, chorus, and more. Shape your sound without leaving the app.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="features-row features-row--right">
+      <div class="features-row-header">Compose</div>
+      <div class="features-grid">
+        <div class="feature-card">
+          <div class="feature-gif"><img src="gifs/dark/chords.gif" alt="Procedural Chords"></div>
+          <div class="feature-info">
+            <div class="feature-title">Procedural Chords</div>
+            <p class="feature-desc"> Create chord progressions and melodies with the push of button, be a player or a tastemaker.</p>
+          </div>
+        </div>
+        <div class="feature-card">
+          <div class="feature-gif"><img src="gifs/dark/scalelock.gif" alt="Scale Locking"></div>
+          <div class="feature-info">
+            <div class="feature-title">Scale Locking</div>
+            <p class="feature-desc">Never play a wrong note, detect scales and swap moods with one click.</p>
+          </div>
+        </div>
+        <div class="feature-card">
+          <div class="feature-gif"><img src="gifs/dark/drawplay.gif" alt="MIDI Draw &amp; Recording"></div>
+          <div class="feature-info">
+            <div class="feature-title">MIDI Draw &amp; Recording</div>
+            <p class="feature-desc">Draw notes directly, overdub layers or capture multi MIDI takes and choose your favorite.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </section>
+
+  <section class="bottom-cta" id="buy">
+    <div class="cta-heading-wrap">
+      <div class="heading-line">
+        <h2>Get Melowrite</h2>
+      </div>
+    </div>
+    <p>It's playtime.</p>
+    <div class="cta-buttons">
+      <a href="buy" class="btn-buy">Buy Now</a>
+      <a href="trial" class="btn-trial">Trial</a>
+    </div>
+  </section>
+
+  <footer>
+    <span>&copy; 2026 Melowrite</span>
+    <div class="footer-contact">
+      <span>Contact:</span>
+      <a href="https://x.com/technobauldy">Twitter</a>
+      <a href="mailto:joenicholson@bauldy.com">Email</a>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      const backdrop = document.querySelector('.hero-backdrop');
+      const hero = backdrop.parentElement;
+      const speed = 0.5;
+      if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      function slide() {
+        if (window.scrollY > hero.offsetHeight) return;
+        backdrop.style.transform = 'translateY(' + window.scrollY * speed + 'px)';
+      }
+      window.addEventListener('scroll', slide, { passive: true });
+      slide();
+    })();
+
+    (function () {
+      const strips = document.querySelectorAll('.icon-strip');
+      const speed = 0.4;
+      const ease = 0.12;
+      if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      let x = window.scrollY * speed;
+      let last = 0;
+      let running = false;
+      function draw() {
+        const px = Math.round(x * devicePixelRatio) / devicePixelRatio;
+        strips.forEach(function (strip, i) {
+          strip.style.backgroundPositionX = (i % 2 ? px : -px) + 'px';
+        });
+      }
+      function frame(now) {
+        const target = window.scrollY * speed;
+        const dt = last ? (now - last) / 1000 : 1 / 60;
+        last = now;
+        x += (target - x) * (1 - Math.exp(-dt / ease));
+        if (Math.abs(target - x) < 0.25) {
+          x = target;
+          running = false;
+          last = 0;
+        }
+        draw();
+        if (running) requestAnimationFrame(frame);
+      }
+      window.addEventListener('scroll', function () {
+        if (running) return;
+        running = true;
+        requestAnimationFrame(frame);
+      }, { passive: true });
+      draw();
+    })();
+
+    (function () {
+      const svg = document.querySelector('.feature-line');
+      const rows = document.querySelectorAll('.features-row, .cta-heading-wrap');
+      const first = document.querySelector('.features-heading h2');
+      const last = document.querySelector('.bottom-cta h2');
+
+      function drawLine() {
+        const box = svg.getBoundingClientRect();
+        if (!box.width) return;
+        const style = getComputedStyle(svg);
+        const scale = window.devicePixelRatio;
+        const weight = Math.max(1, Math.round(parseFloat(style.strokeWidth) * scale));
+        const half = weight / (2 * scale);
+        const radius = parseFloat(style.getPropertyValue('--bend')) - half;
+        const snap = value => Math.round(value * scale) / scale;
+        const start = first.getBoundingClientRect();
+        const end = last.getBoundingClientRect();
+        let y = snap(start.bottom - box.top) + half;
+        let path = 'M ' + (start.left - box.left) + ' ' + y;
+
+        for (const row of rows) {
+          const rect = row.getBoundingClientRect();
+          const right = row.classList.contains('features-row--right');
+          const x = right ? snap(rect.right - box.left) - half : snap(rect.left - box.left) + half;
+          const tangent = x + (right ? -radius : radius);
+          const sweep = right ? 1 : 0;
+          const arc = ' A ' + radius + ' ' + radius + ' 0 0 ' + sweep + ' ';
+          const bottom = snap(rect.bottom - box.top) - half;
+          path += ' H ' + tangent + arc + x + ' ' + (y + radius);
+          path += ' V ' + (bottom - radius) + arc + tangent + ' ' + bottom;
+          y = bottom;
+        }
+
+        for (const line of svg.querySelectorAll('path')) {
+          line.style.strokeWidth = weight / scale;
+          line.setAttribute('d', path + ' H ' + (end.right - box.left));
+        }
+      }
+
+      const observer = new ResizeObserver(drawLine);
+      [svg, first, last, ...rows].forEach(element => observer.observe(element));
+      window.addEventListener('resize', drawLine);
+      drawLine();
+    })();
+
+    (function () {
+      if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      const svg = document.querySelector('.feature-line');
+      const comet = svg.querySelector('.feature-comet');
+      const fade = svg.querySelector('#comet-fade');
+      const length = 120, speed = 700, rest = 1;
+      const colours = 8;
+      let colour = -1, start = -Infinity;
+
+      function frame(now) {
+        requestAnimationFrame(frame);
+        const total = comet.getTotalLength();
+        if (!total || !svg.getBoundingClientRect().width) return;
+        let head = (now - start) / 1000 * speed;
+        if (head > total + length + rest * speed) {
+          start = now;
+          head = 0;
+          colour = (colour + 1) % colours;
+          svg.style.setProperty('--comet', 'var(--palette-' + colour + ')');
+        }
+        head = Math.min(head, total + length);
+        comet.style.strokeDasharray = length + ' ' + (total + length);
+        comet.style.strokeDashoffset = length - head;
+        const tail = comet.getPointAtLength(Math.max(0, head - length));
+        const tip = comet.getPointAtLength(Math.min(total, head));
+        fade.setAttribute('x1', tail.x);
+        fade.setAttribute('y1', tail.y);
+        fade.setAttribute('x2', tip.x);
+        fade.setAttribute('y2', tip.y);
+      }
+      requestAnimationFrame(frame);
+    })();
+
+    (function () {
+      var w = document.getElementById('trailer');
+      if (!w) return;
+      var id = w.getAttribute('data-yt');
+      var thumb = new Image();
+      thumb.onload = thumb.onerror = function () {
+        var size = thumb.naturalWidth > 120 ? 'maxresdefault' : 'sddefault';
+        w.style.backgroundImage = "url('https://i.ytimg.com/vi/" + id + "/" + size + ".jpg')";
+      };
+      thumb.src = 'https://i.ytimg.com/vi/' + id + '/maxresdefault.jpg';
+      function play() {
+        var f = document.createElement('iframe');
+        f.src = 'https://www.youtube.com/embed/' + id + '?autoplay=1&rel=0';
+        f.referrerPolicy = 'strict-origin-when-cross-origin';
+        f.title = 'Melowrite trailer';
+        f.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
+        f.allowFullscreen = true;
+        f.style.cssText = 'position:absolute;inset:0;width:100%;height:100%;border:0;';
+        w.style.cursor = 'default';
+        w.innerHTML = '';
+        w.appendChild(f);
+      }
+      w.addEventListener('click', play);
+      w.addEventListener('keydown', function (e) {
+        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); play(); }
+      });
+    })();
+  </script>
+
+</body>
+</html>
